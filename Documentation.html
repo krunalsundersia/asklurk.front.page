@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #e6edf3;
+            line-height: 1.5;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 260px;
+            background-color: #000000;
+            border-right: 1px solid #30363d;
+            padding: 24px 0;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+        }
+        
+        .logo {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid #30363d;
+            margin-bottom: 24px;
+        }
+        
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .nav-section {
+            margin-bottom: 32px;
+        }
+        
+        .nav-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #7d8590;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0 24px 12px;
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 2px;
+        }
+        
+        .nav-links a {
+            display: block;
+            color: #e6edf3;
+            text-decoration: none;
+            padding: 8px 24px;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            background-color: #1c2128;
+        }
+        
+        .nav-links a.active {
+            background-color: #1c2128;
+            border-left: 3px solid #58a6ff;
+            padding-left: 21px;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 48px;
+            max-width: 800px;
+        }
+        
+        .breadcrumb {
+            font-size: 14px;
+            color: #7d8590;
+            margin-bottom: 24px;
+        }
+        
+        .breadcrumb a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .article-header {
+            margin-bottom: 32px;
+        }
+        
+        .article-header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.25;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #7d8590;
+        }
+        
+        .article-date {
+            margin-right: 16px;
+        }
+        
+        .article-category {
+            background-color: #1c2128;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        .article-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: 1px solid #30363d;
+            color: #e6edf3;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .action-btn:hover {
+            background-color: #1c2128;
+        }
+        
+        .article-content {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .article-content p {
+            margin-bottom: 20px;
+        }
+        
+        .article-content .highlight {
+            background-color: #1c2128;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 24px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+        
+        .code-block {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #e6edf3;
+        }
+        
+        .code-line {
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .code-comment {
+            color: #7d8590;
+        }
+        
+        .code-keyword {
+            color: #ff7b72;
+        }
+        
+        .code-function {
+            color: #d2a8ff;
+        }
+        
+        .code-operator {
+            color: #79c0ff;
+        }
+        
+        .code-string {
+            color: #a5d6ff;
+        }
+        
+        .code-variable {
+            color: #ffa657;
+        }
+        
+        .code-number {
+            color: #79c0ff;
+        }
+        
+        .inline-code {
+            background-color: #1c2128;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+        }
+        
+        .article-section {
+            margin-top: 48px;
+            scroll-margin-top: 80px; /* So it doesn't go under fixed header/sidebar */
+        }
+        
+        .article-section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .try-buttons {
+            display: flex;
+            gap: 16px;
+            margin: 32px 0;
+        }
+        
+        .try-btn {
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .try-btn:hover {
+            background-color: #2ea043;
+        }
+        
+        .try-btn.secondary {
+            background-color: #21262d;
+            border: 1px solid #30363d;
+        }
+        
+        .try-btn.secondary:hover {
+            background-color: #30363d;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #30363d;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 24px;
+            }
+            
+            body {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo">
+            <h1>OpenAI</h1>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Research</h3>
+            <ul class="nav-links">
+                <li><a href="#safety" class="active">Safety</a></li>
+                <li><a href="#for-business">For Business</a></li>
+                <li><a href="#for-developers">For Developers</a></li>
+                <li><a href="#chatgpt">ChatGPT</a></li>
+                <li><a href="#sora">Sora</a></li>
+                <li><a href="#stories">Stories</a></li>
+                <li><a href="#company">Company</a></li>
+                <li><a href="#news">News</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="breadcrumb">
+            <a href="#">Research</a> / <span id="current-section">Safety</span>
+        </div>
+        
+        <article>
+            <!-- SECTION: Safety -->
+            <section id="safety" class="article-section">
+                <h2>Safety</h2>
+                <p>OpenAI prioritizes safety in all model development. Our safety systems include red teaming, monitoring for misuse, and alignment research to ensure models behave as intended.</p>
+                <p>We also publish safety evaluations and collaborate with external experts to audit our models.</p>
+            </section>
+
+            <!-- SECTION: For Business -->
+            <section id="for-business" class="article-section">
+                <h2>For Business</h2>
+                <p>Scale AI across your organization with enterprise-grade security, compliance, and support.</p>
+                <div class="try-buttons">
+                    <button class="try-btn">Contact Sales</button>
+                    <button class="try-btn secondary">See Pricing</button>
+                </div>
+                <p>Trusted by companies like Duolingo, Shopify, and Khan Academy to enhance productivity and innovation.</p>
+            </section>
+
+            <!-- SECTION: For Developers -->
+            <section id="for-developers" class="article-section">
+                <h2>For Developers</h2>
+                <p>Welcome, developers! Here's how to integrate OpenAI models into your apps.</p>
+                <div class="highlight">
+                    <div class="code-block">
+                        <span class="code-line"><span class="code-comment"># Install the OpenAI Python library</span></span>
+                        <span class="code-line">pip install openai</span>
+                        <span class="code-line"></span>
+                        <span class="code-line"><span class="code-comment"># Initialize client</span></span>
+                        <span class="code-line"><span class="code-variable">from openai import OpenAI</span></span>
+                        <span class="code-line"><span class="code-variable">client = OpenAI(api_key="YOUR_KEY")</span></span>
+                        <span class="code-line"></span>
+                        <span class="code-line"><span class="code-comment"># Create a chat completion</span></span>
+                        <span class="code-line"><span class="code-variable">response = client.chat.completions.create(</span></span>
+                        <span class="code-line">    <span class="code-variable">model="gpt-4",</span></span>
+                        <span class="code-line">    <span class="code-variable">messages=[{"role": "user", "content": "Hello!"}]</span></span>
+                        <span class="code-line"><span class="code-variable">)</span></span>
+                        <span class="code-line"><span class="code-variable">print(response.choices[0].message.content)</span></span>
+                    </div>
+                </div>
+                <p>See full API reference <a href="#" style="color:#58a6ff">here</a>.</p>
+            </section>
+
+            <!-- SECTION: ChatGPT -->
+            <section id="chatgpt" class="article-section">
+                <h2>ChatGPT</h2>
+                <p>We've trained a model called ChatGPT which interacts in a conversational way. The dialogue format makes it possible for ChatGPT to answer followup questions, admit its mistakes, challenge incorrect premises, and reject inappropriate requests.</p>
+                <p>ChatGPT is a sibling model to InstructGPT, which is trained to follow an instruction in a prompt and provide a detailed response.</p>
+                <div class="try-buttons">
+                    <button class="try-btn">Try ChatGPT</button>
+                    <button class="try-btn secondary">Try ChatGPT for Work</button>
+                </div>
+            </section>
+
+            <!-- SECTION: Sora -->
+            <section id="sora" class="article-section">
+                <h2>Sora</h2>
+                <p>Sora is a diffusion model that can generate realistic and imaginative scenes from text instructions.</p>
+                <p>It can generate complex scenes with multiple characters, specific types of motion, and accurate details of the subject and background.</p>
+                <p>Currently available to red teamers and select creators for safety testing.</p>
+            </section>
+
+            <!-- SECTION: Stories -->
+            <section id="stories" class="article-section">
+                <h2>Stories</h2>
+                <p><strong>Duolingo</strong> uses GPT-4 to power new role-playing features for language learners.</p>
+                <p><strong>Shopify</strong> integrated AI to help merchants generate product descriptions.</p>
+                <p><strong>Khan Academy</strong> built Khanmigo, an AI tutor powered by GPT-4, to support students and teachers.</p>
+                <p>Read more case studies <a href="#" style="color:#58a6ff">on our blog</a>.</p>
+            </section>
+
+            <!-- SECTION: Company -->
+            <section id="company" class="article-section">
+                <h2>Company</h2>
+                <p>OpenAI is an AI research and deployment company. Our mission is to ensure that artificial general intelligence benefits all of humanity.</p>
+                <p>We started as a non-profit, and now operate as a “capped-profit” company under the OpenAI Global LLC umbrella.</p>
+                <p>Leadership includes Sam Altman (CEO), Greg Brockman (President), and Ilya Sutskever (Chief Scientist).</p>
+            </section>
+
+            <!-- SECTION: News -->
+            <section id="news" class="article-section">
+                <h2>News</h2>
+                <p><strong>April 2025</strong> — Released GPT-5 API to enterprise partners.</p>
+                <p><strong>March 2025</strong> — Launched ChatGPT Team plan for small businesses.</p>
+                <p><strong>February 2025</strong> — Open-sourced Whisper v3 for multilingual speech recognition.</p>
+                <p>Subscribe to our <a href="#" style="color:#58a6ff">newsletter</a> for updates.</p>
+            </section>
+        </article>
+    </main>
+
+    <script>
+        // Smooth scroll + active link + breadcrumb update
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80, // offset for fixed header
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update breadcrumb
+                    document.getElementById('current-section').textContent = this.textContent.trim();
+                }
+            });
+        });
+
+        // Highlight active section on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.article-section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100; // adjust sensitivity
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    current = '#' + section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === current) {
+                    link.classList.add('active');
+                    // Also update breadcrumb
+                    document.getElementById('current-section').textContent = link.textContent.trim();
+                }
+            });
+        });
+
+        // Handle try buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.try-btn')) {
+                const btn = e.target.closest('.try-btn');
+                if (btn.textContent.includes('Try ChatGPT') && !btn.textContent.includes('Work')) {
+                    alert('Redirecting to ChatGPT...');
+                } else if (btn.textContent.includes('Work')) {
+                    alert('Redirecting to ChatGPT for Work...');
+                } else if (btn.textContent.includes('Contact Sales')) {
+                    alert('Contacting sales team...');
+                } else if (btn.textContent.includes('See Pricing')) {
+                    alert('Showing pricing plans...');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
